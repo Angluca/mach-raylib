@@ -7,11 +7,11 @@ val TWO_PI: f64  = 6.283185307179586;
 val EPSILON: f32 = 0.000001;
 val BIG: f32     = 1e30;
 
-$if ($mach.build.os == $mach.os.darwin) {
-    val C_MATH_LIB: *u8 = "libSystem";
-}
-$or ($mach.build.os == $mach.os.windows) {
+$if ($mach.build.sys == $mach.sys.windows) {
     val C_MATH_LIB: *u8 = "ucrtbase";
+}
+$or ($mach.build.sys == $mach.sys.darwin) {
+    val C_MATH_LIB: *u8 = "libsystem";
 }
 $or {
     val C_MATH_LIB: *u8 = "m";

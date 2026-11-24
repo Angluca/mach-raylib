@@ -1,57 +1,59 @@
 [project]
 id = "my_template"
 version = "0.1.0"
-mach = "^6.0"
+mach = "^7"
 src = "src"
-out = "out/{target.name}/{profile.name}"
+work = "out/{target.name}/{profile.name}"
 
 [target.linux-x86_64]
-isa = "x86_64"
-os  = "linux"
-abi = "sysv64"
+arch = "x86_64"
+sys  = "linux"
+abi  = "sysv64"
 
-[target.windows-x86_64]
-isa = "x86_64"
-os  = "windows"
-abi = "win64"
+[target.linux-aarch64]
+arch = "aarch64"
+sys  = "linux"
+abi  = "aapcs64"
+
+[target.linux-riscv64]
+arch = "riscv64"
+sys  = "linux"
+abi  = "lp64d"
 
 [target.darwin-x86_64]
-isa = "x86_64"
-os  = "darwin"
-abi = "sysv64"
+arch = "x86_64"
+sys  = "darwin"
+env  = "macos"
+abi  = "sysv64"
+
+[target.darwin-aarch64]
+arch = "aarch64"
+sys  = "darwin"
+env  = "macos"
+abi  = "darwinpcs"
+
+[target.windows-x86_64]
+arch = "x86_64"
+sys  = "windows"
+env  = "msvc"
+abi  = "win64"
 
 [artifact.my_template]
 kind = "bin"
-entry = "main.mach"
-out = "bin/my_template{artifact.suffix}"
+entry = "bin/main.mach"
+out = "{project.work}/bin/main{artifact.suffix}"
 targets = ["*"]
-#link = []
-link = ["raygui"]
-need = []
-
-[link.raygui]
-source = "system"
-#name = "libs/libraygui.a"
-name = "raygui"
-os = ["linux", "windows", "darwin"]
-isa = "*"
-abi = "*"
-export = true
 
 [profile.debug]
 default = true
-opt = 0
+optimize = false
 debug = true
 simd = "scalarize"
-vectorize = false
-float_reassoc = false
 
 [profile.release]
-opt = 2
+optimize = true
 debug = false
 simd = "scalarize"
-vectorize = true
-float_reassoc = false
 
 [dep.raylib]
 git = "https://github.com/angluca/mach-raylib"

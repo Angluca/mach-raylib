@@ -1,30 +1,47 @@
 [project]
 id = "raylib"
 version = "0.1.0"
+mach = "^7"
 src = "src"
-mach = "^6"
-out = "out"
-#out = "out/{target.name}/{profile.name}"
+work = "out/{target.name}/{profile.name}"
 
 [target.linux-x86_64]
-isa = "x86_64"
-os  = "linux"
-abi = "sysv64"
+arch = "x86_64"
+sys  = "linux"
+abi  = "sysv64"
 
-[target.windows-x86_64]
-isa = "x86_64"
-os  = "windows"
-abi = "win64"
+[target.linux-aarch64]
+arch = "aarch64"
+sys  = "linux"
+abi  = "aapcs64"
+
+[target.linux-riscv64]
+arch = "riscv64"
+sys  = "linux"
+abi  = "lp64d"
 
 [target.darwin-x86_64]
-isa = "x86_64"
-os  = "darwin"
-abi = "sysv64"
+arch = "x86_64"
+sys  = "darwin"
+env  = "macos"
+abi  = "sysv64"
+
+[target.darwin-aarch64]
+arch = "aarch64"
+sys  = "darwin"
+env  = "macos"
+abi  = "darwinpcs"
+
+[target.windows-x86_64]
+arch = "x86_64"
+sys  = "windows"
+env  = "msvc"
+abi  = "win64"
 
 [artifact.raylib]
 kind = "bin"
 entry = "main.mach"
-out = "bin/main{artifact.suffix}"
+out = "{project.work}/bin/main{artifact.suffix}"
 targets = ["*"]
 link = [
     #"raygui",
@@ -32,9 +49,9 @@ link = [
     # -- os: linux ----
     "pthread", "m", "dl", "rt",
     # -- os: windows ----
-    "kernel32", "ucrtbase"
+    "kernel32", "ucrtbase",
     # -- os: darwin ----
-    "libSystem", "objc",
+    "libsystem", "objc",
     "Cocoa", "AppKit", "Foundation", "CoreGraphics", "CoreServices",
     "IOKit", "CoreFoundation", "CoreVideo", "OpenGL",
     "QuartzCore", "Metal"
@@ -43,60 +60,60 @@ need = []
 
 [profile.debug]
 default = true
-opt = 0
+optimize = false
 debug = true
 simd = "scalarize"
-vectorize = true
-float_reassoc = false
 
 [profile.release]
-opt = 2
+optimize = true
 debug = false
 simd = "scalarize"
-vectorize = true
-float_reassoc = false
 
 [dep.std]
 git = "https://github.com/briar-systems/mach-std"
 ref = "branch/main"
+#version = "^10.0.0"
 
 [link.raylib]
 source = "system"
-#name = "libs/libraylib.a"
+kind = "static"
+#name = "{project.work}/libs/libraylib.a"
 name = "raylib" # mach build . -L lib_path
-os = ["linux", "windows", "darwin"]
-isa = "*"
-abi = "*"
+sys = ["linux", "windows", "darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.raygui]
 source = "system"
+kind = "static"
 #name = "libs/libraygui.a"
 name = "raygui"
-os = ["linux", "windows", "darwin"]
-isa = "*"
-abi = "*"
+sys = ["linux", "windows", "darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.kernel32]
 source = "system"
 name = "kernel32.dll"
-os = ["windows"]
-isa = ["*"]
+sys = ["windows"]
+arch = ["*"]
 abi = ["*"]
 export = true
 
 [link.ucrtbase]
 source = "system"
 name = "ucrtbase.dll"
-os = ["windows"]
-isa = ["*"]
+sys = ["windows"]
+arch = ["*"]
 abi = ["*"]
 export = true
 
-[link.libSystem]
+[link.libsystem]
 source = "system"
 name = "/usr/lib/libSystem.B.dylib"
+#name = "libSystem.B.dylib"
 symbols = [
     "_NSConcreteGlobalBlock",
     "_NSGetExecutablePath", "_NSGetProgname", "___chkstk_darwin",
@@ -135,9 +152,9 @@ symbols = [
     "ceilf", "expf", "fabsf", "floorf",
     "log10f", "roundf", "truncf", "sqrtf",
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.objc]
@@ -151,9 +168,9 @@ symbols = [
     "objc_msgSend_stret", "objc_opt_class", "objc_opt_isKindOfClass", 
     "objc_opt_respondsToSelector", "objc_release", "objc_retain",
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.CoreFoundation]
@@ -183,9 +200,9 @@ symbols = [
     "kCFRunLoopDefaultMode", "kCFTypeArrayCallBacks", 
     "kCFTypeDictionaryKeyCallBacks", "kCFTypeDictionaryValueCallBacks"
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.CoreGraphics]
@@ -209,18 +226,18 @@ symbols = [
     "CGReleaseDisplayFadeReservation", "CGSetDisplayTransferByTable", 
     "CGWarpMouseCursorPosition"
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.CoreServices]
 source = "framework"
 name = "CoreServices"
 symbols = ["UCKeyTranslate"]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.IOKit]
@@ -241,9 +258,9 @@ symbols = [
     "IORegistryEntryCreateCFProperty", "IOServiceGetMatchingServices", 
     "IOServiceMatching"
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.Foundation]
@@ -256,9 +273,9 @@ symbols = [
     "OBJC_CLASS_$_NSNotificationCenter", "OBJC_CLASS_$_NSString", 
     "OBJC_CLASS_$_NSThread"
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.AppKit]
@@ -278,33 +295,33 @@ symbols = [
     "OBJC_CLASS_$_NSView", "OBJC_CLASS_$_NSWindow", 
     "OBJC_METACLASS_$_NSView", "OBJC_METACLASS_$_NSWindow"
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.Cocoa]
 source = "framework"
 name = "Cocoa"
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.CoreVideo]
 source = "framework"
 name = "CoreVideo"
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.OpenGL]
 source = "framework"
 name = "OpenGL"
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.QuartzCore]
@@ -313,49 +330,49 @@ name = "QuartzCore"
 symbols = [
     "OBJC_CLASS_$_CAMetalLayer", "OBJC_METACLASS_$_CAMetalLayer",
 ]
-os = ["darwin"]
-isa = "*"
-abi = "*"
+sys = ["darwin"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.Metal]
 source = "framework"
 name = "Metal"
-os = ["darwin"]
+sys = ["darwin"]
 symbols = [ "MTLCreateSystemDefaultDevice", ]
-isa = "*"
-abi = "*"
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.pthread]
 source = "system"
 name = "pthread"
-os = ["linux"]
-isa = "*"
-abi = "*"
+sys = ["linux"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.m]
 source = "system"
 name = "m"
-os = ["linux"]
-isa = "*"
-abi = "*"
+sys = ["linux"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.dl]
 source = "system"
 name = "dl"
-os = ["linux"]
-isa = "*"
-abi = "*"
+sys = ["linux"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
 [link.rt]
 source = "system"
 name = "rt"
-os = ["linux"]
-isa = "*"
-abi = "*"
+sys = ["linux"]
+arch = ["*"]
+abi = ["*"]
 export = true
 
