@@ -365,14 +365,14 @@ pub fun matrix_rotate_zyx(angle: Vector3) Matrix { ret MatrixRotateZYX(angle); }
 ext fun MatrixScale(x: f32, y: f32, z: f32) Matrix;
 pub fun matrix_scale(x: f32, y: f32, z: f32) Matrix { ret MatrixScale(x, y, z); }
 #[library("raylib")]
-ext fun MatrixFrustum(left: f32, right: f32, bottom: f32, top: f32, near_plane: f32, far_plane: f32) Matrix;
-pub fun matrix_frustum(left: f32, right: f32, bottom: f32, top: f32, near_plane: f32, far_plane: f32) Matrix { ret MatrixFrustum(left, right, bottom, top, near_plane, far_plane); }
+ext fun MatrixFrustum(left: f64, right: f64, bottom: f64, top: f64, near_plane: f64, far_plane: f64) Matrix;
+pub fun matrix_frustum(left: f64, right: f64, bottom: f64, top: f64, near_plane: f64, far_plane: f64) Matrix { ret MatrixFrustum(left, right, bottom, top, near_plane, far_plane); }
 #[library("raylib")]
-ext fun MatrixPerspective(fov_y: f32, aspect: f32, near_plane: f32, far_plane: f32) Matrix;
-pub fun matrix_perspective(fov_y: f32, aspect: f32, near_plane: f32, far_plane: f32) Matrix { ret MatrixPerspective(fov_y, aspect, near_plane, far_plane); }
+ext fun MatrixPerspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) Matrix;
+pub fun matrix_perspective(fov_y: f64, aspect: f64, near_plane: f64, far_plane: f64) Matrix { ret MatrixPerspective(fov_y, aspect, near_plane, far_plane); }
 #[library("raylib")]
-ext fun MatrixOrtho(left: f32, right: f32, bottom: f32, top: f32, near_plane: f32, far_plane: f32) Matrix;
-pub fun matrix_ortho(left: f32, right: f32, bottom: f32, top: f32, near_plane: f32, far_plane: f32) Matrix { ret MatrixOrtho(left, right, bottom, top, near_plane, far_plane); }
+ext fun MatrixOrtho(left: f64, right: f64, bottom: f64, top: f64, near_plane: f64, far_plane: f64) Matrix;
+pub fun matrix_ortho(left: f64, right: f64, bottom: f64, top: f64, near_plane: f64, far_plane: f64) Matrix { ret MatrixOrtho(left, right, bottom, top, near_plane, far_plane); }
 #[library("raylib")]
 ext fun MatrixLookAt(eye: Vector3, target: Vector3, up: Vector3) Matrix;
 pub fun matrix_look_at(eye: Vector3, target: Vector3, up: Vector3) Matrix { ret MatrixLookAt(eye, target, up); }

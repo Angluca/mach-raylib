@@ -1,7 +1,7 @@
 [project]
 id = "raylib"
 version = "0.1.0"
-mach = "^7"
+mach = "^8"
 src = "src"
 work = "out/{target.name}/{profile.name}"
 
@@ -40,7 +40,7 @@ abi  = "win64"
 
 [artifact.raylib]
 kind = "bin"
-entry = "main.mach"
+entry = "bin/main.mach"
 out = "{project.work}/bin/main{artifact.suffix}"
 targets = ["*"]
 link = [
@@ -71,8 +71,10 @@ simd = "scalarize"
 
 [dep.std]
 git = "https://github.com/briar-systems/mach-std"
-ref = "branch/main"
-#version = "^10.0.0"
+#ref = "branch/main"
+version = "^10.14.0"
+pin = "de21d1096fd90214431f9abf9fa52e4dc485855d"
+
 
 [link.raylib]
 source = "system"

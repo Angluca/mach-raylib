@@ -609,11 +609,17 @@ pub val CAMERA_ORTHOGRAPHIC: i32 = 1;
 pub val NPATCH_NINE_PATCH: i32 = 0;
 pub val NPATCH_THREE_PATCH_VERTICAL: i32 = 1;
 pub val NPATCH_THREE_PATCH_HORIZONTAL: i32 = 2;
+#[convention("platform")]
 pub def TraceLogCallback: fun(i32, str, ptr) ;
+#[convention("platform")]
 pub def LoadFileDataCallback: fun(str, *i32) *u8;
+#[convention("platform")]
 pub def SaveFileDataCallback: fun(str, ptr, i32) bool;
+#[convention("platform")]
 pub def LoadFileTextCallback: fun(str) str;
+#[convention("platform")]
 pub def SaveFileTextCallback: fun(str, str) bool;
+#[convention("platform")]
 pub def AudioCallback: fun(ptr, u32) ;
 #[library("raylib")]
 ext fun InitWindow(width: i32, height: i32, title: str);
